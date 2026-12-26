@@ -19,14 +19,6 @@ Arbitrage-checked implied volatility surface engine for NIFTY-style index option
     scripts/       video renderer
     tests/         solver, calibration and API security tests
 
-## Run
-    pip install -r requirements.txt
-    python make_sample.py
-    python -m pytest -q
-    export SG_API_KEY=$(python -c "import secrets;print(secrets.token_urlsafe(32))"); echo $SG_API_KEY
-    uvicorn surfaceguard.api:app     # http://127.0.0.1:8000
-
-Docker: `docker build -t sg . && docker run -e SG_API_KEY -p 127.0.0.1:8000:8000 sg`
 Batch run: `python cli.py quotes.csv`. Videos: `python scripts/render_videos.py` (needs ffmpeg).
 
 ## Input
